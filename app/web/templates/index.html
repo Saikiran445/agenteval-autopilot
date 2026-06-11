@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentEval Autopilot — Self-Improving Agent Console</title>
+  <meta name="description" content="A Gemini agent that observes its own traces in Arize Phoenix, turns failures into evals, proposes safer prompt fixes, and asks a human to approve.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>⚡ AgentEval Autopilot</h1>
+        <div class="tagline">Self-Improving Agent Console</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" data-view="dashboard" class="active">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="#" data-view="scenarios">
+          <span class="icon">🎯</span> Scenarios
+        </a>
+        <a href="#" data-view="runs">
+          <span class="icon">📋</span> Runs
+        </a>
+        <a href="#" data-view="patches">
+          <span class="icon">🔧</span> Patch Review
+        </a>
+        <a href="#" data-view="prompts">
+          <span class="icon">📝</span> Prompt Versions
+        </a>
+        <a href="#" data-view="capabilities">
+          <span class="icon">🔌</span> Phoenix MCP
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        Arize Track · Google Cloud Rapid Agent Hackathon 2026
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">AgentEval Autopilot</div>
+        <div class="topbar-actions">
+          <a href="https://rapid-agent.devpost.com/" target="_blank" class="btn btn-ghost btn-sm">Hackathon ↗</a>
+        </div>
+      </header>
+      <div class="content" id="main-content">
+        <div class="card" style="text-align:center;padding:40px">
+          <p style="color:var(--text-muted)">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

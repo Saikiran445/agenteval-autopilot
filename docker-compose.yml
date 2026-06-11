@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  # ── Self-hosted Arize Phoenix ────────────────────────────────────
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    ports:
+      - "6006:6006"    # Phoenix UI
+      - "4317:4317"    # OTLP gRPC
+      - "4318:4318"    # OTLP HTTP
+    environment:
+      - PHOENIX_WORKING_DIR=/phoenix/data
+    volumes:
+      - phoenix_data:/phoenix/data
+    restart: unless-stopped
+
+  # ── AgentEval Autopilot App ──────────────────────────────────────
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - USE_GEMINI=${USE_GEMINI:-false}
+      - PHOENIX_BASE_URL=http://phoenix:6006
+      - PHOENIX_API_KEY=${PHOENIX_API_KEY:-}
+      - PHOENIX_PROJECT_NAME=agenteval-autopilot
+      - REQUIRE_HUMAN_APPROVAL=true
+    depends_on:
+      - phoenix
+    restart: unless-stopped
+
+volumes:
+  phoenix_data:

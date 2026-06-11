@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+phoenix_data/
+logs/
+*.mp4
+*.mp3
+*.webp
+
+# Hackathon project generation / planning files
+build_video.py
+info.md
+arize-self-improving-agent-plan.md
+
+# Hidden / Editor folders
+.agents/
+.codex/

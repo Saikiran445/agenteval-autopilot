@@ -8,9 +8,9 @@
 **Important Note for Judges:** I use the Google Gen AI SDK (`google-genai`) as my code-owned Agent Builder-equivalent runtime per Arize track guidance. This provides the custom control necessary for self-improving prompt loops.
 
 ## The Problem: Uncaught Agent Drift
-In enterprise deployments, LLM support agents hallucinate policies or fail to use required tools in **15-20% of edge cases**. A single hallucinated refund policy or unsafe billing change can cost thousands of dollars per incident and create massive compliance risks. Currently, human engineers must manually sift through telemetry traces, write new evals, and deploy prompt patches—a slow, reactive process.
+Imagine a customer asks a support chatbot for a refund. The agent hallucinates the policy and wrongly approves a $500 refund, completely skipping the required database check. This happens in roughly 15% of complex edge cases, costing enterprises thousands of dollars and creating massive compliance risks. Currently, human engineers must manually sift through telemetry traces, write new evals, and deploy prompt patches—a slow, reactive process.
 
-**AgentEval Autopilot** fixes this automatically. It acts as an autonomous AI engineering teammate that watches traces, catches failures, writes evals, and proposes safe prompt patches for human review.
+**AgentEval Autopilot** fixes this automatically. It acts as an autonomous AI engineering teammate that watches traces, catches failures (like the $500 hallucinated refund), writes evals, and proposes safe prompt patches for human review.
 
 ## Architecture
 

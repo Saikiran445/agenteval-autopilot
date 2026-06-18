@@ -10,7 +10,7 @@
 ## The Problem: Uncaught Agent Drift
 Imagine a customer asks a support chatbot for a refund. The agent hallucinates the policy and wrongly approves a $500 refund, completely skipping the required database check. This happens in roughly 15% of complex edge cases, costing enterprises thousands of dollars and creating massive compliance risks. Currently, human engineers must manually sift through telemetry traces, write new evals, and deploy prompt patches—a slow, reactive process.
 
-**AgentEval Autopilot** fixes this automatically. It acts as an autonomous AI engineering teammate that watches traces, catches failures (like the $500 hallucinated refund), writes evals, and proposes safe prompt patches for human review.
+**AgentEval Autopilot** fixes this automatically. It acts as an autonomous, asynchronous AI engineering teammate. Running entirely in the background so it never impacts live customer chat latency, it watches traces, catches failures (like the $500 hallucinated refund), writes evals, and proposes safe prompt patches for human review.
 
 ## Architecture
 
